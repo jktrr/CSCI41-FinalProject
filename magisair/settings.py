@@ -8,6 +8,13 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
+
+##########################################################
+Run this while venv is active: pip install psycopg[binary]
+
+Create a postgres db on your machine named 'sampledb'
+populate the db by running \\i 'path/to/create_tables.sql' (if on windows, convert backslash to / in path)
+run \\i 'path/to/sample_data.sql'
 """
 
 from pathlib import Path
@@ -37,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'schedule'
 ]
 
 MIDDLEWARE = [
@@ -50,6 +58,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'magisair.urls'
+
 
 TEMPLATES = [
     {
@@ -72,10 +81,15 @@ WSGI_APPLICATION = 'magisair.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# change this setting to set for postgres NOTE: USER/PASSWORD MAY BE DIFFERENT
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'sampledb',
+        'USER': 'postgres',
+        'PASSWORD': 'postgres',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
