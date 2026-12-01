@@ -48,6 +48,10 @@ table, th, td {
             <td>{{flight.arrival}}</td>
             <td>{{flight.hours}} hrs {{flight.minutes}} min</td>
         </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No flight schedule found.</td>
+        </tr>
         {% endfor %}
     </table>
 </body>
