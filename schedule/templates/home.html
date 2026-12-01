@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>{% block title %}Home{% endblock %}</title>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+{% block content %}
+    <h1>Welcome to Magis Air! (prototype)</h1>
+    <pre>
+    Overview:
+        Magis Air is an international airline system that brings together route management, flight
+    scheduling, crew assignments, passenger bookings, and additional services.
+
+        At the centre of the system is the FLIGHT entity. Each flight is identified by a FlightID 
+    and also records its flight number (e.g., MA 800). To determine when a flight operates, each 
+    FLIGHT records its departure and arrival date-times, which allow a flight that departs on one 
+    date and arrives on the next to be represented. The flight's duration is derived from these two 
+    values, so travel time is recorded per flight; for example, MA 800 from Manila to Singapore takes 
+    3 hr 30 min, while MA 801 from Singapore to Manila takes 3 hr 15 min. Together, these make it 
+    possible to organise the airline's daily flight schedules and identify which flights operate 
+    on a given day.
+
+        To establish where a flight travels, each flight follows one specific route. The ROUTE entity 
+    connects cities and has one origin city and one destination city. Each CITY is identified by a 
+    CityCode and has a city name. Routes are directional, so Manila to Singapore and Singapore to Manila 
+    are recorded as two separate routes. A city may be part of many routes, while a route may be created 
+    even before any flights operate on it. Since a route may be used repeatedly, several flights can 
+    follow the same route.
+
+        To allow passengers to travel, the system handles flight bookings. Each PASSENGER is identified by 
+    a PassengerID and has recorded personal details, including name, birth date, and gender. When a passenger 
+    books a flight, a BOOKING is created, which records the booking date. A booking contains one or more 
+    flights, which are recorded in ITINERARY. Because a booking can contain several flights and a flight 
+    can appear in many bookings, ITINERARY is an associative entity identified by BookingID and FlightID. 
+    ITINERARY records the cost charged for each flight at the time of booking.
+
+        To operate each flight, crew members are assigned to it. Each CREW member is identified by a CrewID 
+    and has a recorded name. Since a flight needs several crew members and a crew member can serve on many 
+    flights, the two are connected through CREW_ASSIGNMENT, an associative entity that records the role each 
+    crew member holds on a specific flight, such as pilot, first officer, or flight attendant.
+
+        Finally, a booking may also include additional items. ADDITIONAL_ITEM lists the items Magis Air 
+    offers, such as extra baggage, terminal fees, or travel insurance, each with a description and unit 
+    price. BOOKING_ITEM records which items were bought in a booking, along with the quantity and cost, 
+    and is identified by BookingID and AdditionalItemID. A booking may have no additional items or several. 
+    The booking's total cost is derived from the sum of its flight costs and item costs. 
+
+        By connecting all of these areas, the system allows Magis Air to manage its operations while keeping 
+    track of schedules, bookings, sales, crew assignments, and passenger travel history.
+
+    </pre>
+{% endblock %}
+</body>
+</html>

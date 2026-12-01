@@ -7,7 +7,11 @@ from django.views.generic.list import ListView
 
 
 def redir(request):
-    return redirect('/schedules')
+    return redirect('/home')
+
+
+def home(request):
+    return render(request, 'home.html')
 
 
 class FlightScheduleView(ListView):

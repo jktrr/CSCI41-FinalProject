@@ -81,7 +81,11 @@
 </head>
 <body>
     <header>
-        <h1>{% block header %}{% endblock %}</h1>
+        <h1>{% block header %}Magis Air{% endblock %}</h1>
+        <nav>
+            <a href="{% url 'schedule:home' %}"><button type="button">Home</button></a>
+            <a href="{% url 'schedule:flight-schedules' %}"><button type="button">Schedules</button></a>
+        </nav>
     </header>
 
     <main>
