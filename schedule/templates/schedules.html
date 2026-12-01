@@ -37,7 +37,6 @@ table, th, td {
             <th>Destination</th>
             <th>Departure</th>
             <th>Arrival</th>
-            <th>Duration</th>
         </tr>
         {% for flight in flights %}
         <tr>
@@ -46,7 +45,6 @@ table, th, td {
             <td>{{flight.routeid.destination.cityname}}</td>
             <td>{{flight.departure}}</td>
             <td>{{flight.arrival}}</td>
-            <td>{{flight.hours}}h {{flight.minutes}}m</td>
         </tr>
         {% endfor %}
     </table>

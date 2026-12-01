@@ -16,23 +16,20 @@ class FlightScheduleView(ListView):
         Origin = self.request.GET.get('origin')
         Destination = self.request.GET.get('destination')
         date = self.request.GET.get('date')
-        
-        if (flightNumber and Origin and Destination and date):
-        
-            foundFlight = Flight.objects.filter(flightnumber=flightNumber)
-            foundOrigin = foundFlight.filter(routeid__origin__cityname=Origin)
-            foundDestination = foundOrigin.filter(routeid__destination__cityname=Destination)
-            foundDate = foundDestination.filter(departure__date=date)
-            
-            for date in foundDate:
-                duration = date.arrival - date.departure
-                hours = duration.seconds // 3600
-                minutes = (duration.seconds % 3600) // 60
-                date.hours = hours
-                date.minutes = minutes
-      
-            return foundDate
-        
-        else:
-            return Flight.objects.none()
+
+        foundFlights = Flight.objects.all()
+
+        if (flightNumber):
+            foundFlights = foundFlights.filter(flightnumber=flightNumber)
+
+        if (Origin):
+            foundFlights = foundFlights.filter(routeid__origin__cityname=Origin)
+
+        if (Destination):
+            foundFlights = foundFlights.filter(routeid__destination__cityname=Destination)
+
+        if (date):
+            foundFlights = foundFlights.filter(departure__date=date)
+
+        return foundFlights
         
