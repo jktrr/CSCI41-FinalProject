@@ -1,3 +1,4 @@
+{% extends "base.html" %}
 <html lang="en">
 <head>
     <link rel="stylesheet" href="style.css">
@@ -6,8 +7,9 @@
 </head>
 <body>
     <h1>
-        Schedules Search
+        {% block header %}Schedules Search{% endblock %}
     </h1>
+{% block content %}
     <form method = "GET">
         <div class= "flight-number">
             <input type ="text" name = "flightnumber" placeholder="Enter Flight Number">
@@ -54,5 +56,6 @@ table, th, td {
         </tr>
         {% endfor %}
     </table>
+{% endblock %}
 </body>
 </html>
