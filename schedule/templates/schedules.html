@@ -46,8 +46,8 @@ table, th, td {
             <td>{{flight.flightnumber}}</td>
             <td>{{flight.routeid.origin.cityname}}</td>
             <td>{{flight.routeid.destination.cityname}}</td>
-            <td>{{flight.departure}}</td>
-            <td>{{flight.arrival}}</td>
+            <td>{{flight.departure|date:"M d, Y g:i A"}}</td>
+            <td>{{flight.arrival|date:"M d, Y g:i A"}}</td>
             <td>{{flight.hours}} hrs {{flight.minutes}} min</td>
         </tr>
         {% empty %}
