@@ -31,5 +31,12 @@ class FlightScheduleView(ListView):
         if (date):
             foundFlights = foundFlights.filter(departure__date=date)
 
+        for date in foundFlights:
+            duration = date.arrival - date.departure
+            hours = duration.seconds // 3600
+            minutes = (duration.seconds % 3600) // 60
+            date.hours = hours
+            date.minutes = minutes
+
         return foundFlights
         
