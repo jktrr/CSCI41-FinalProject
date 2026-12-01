@@ -1,5 +1,5 @@
 Initial Setup Guide:
-  1. Install dependencies, pip install django and pip install psycopg[binary].
+  1. Install dependencies, pip install requirements.txt.
   2. Create a local PostgreSQL database named sampledb.
   3. Update the PASSWORD (and USER/PORT if needed) inside settings.py to match their local PostgreSQL setup.
   4. Populate the database using create_tables.sql and then sample_data.sql.
