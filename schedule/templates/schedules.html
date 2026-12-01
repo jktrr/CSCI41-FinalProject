@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>{% block title %}Schedules Search{% endblock %}</title>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <h1>
+        {% block header %}Schedules Search{% endblock %}
+    </h1>
+{% block content %}
+    <form method = "GET">
+        <div class= "flight-number">
+            <input type ="text" name = "flightnumber" placeholder="Enter Flight Number">
+        </div>
+
+        <div class = "route-search">
+            <input type ="text" name = "origin" placeholder="Enter Origin">
+            <input type ="text" name = "destination" placeholder="Enter Destination">
+        </div>
+        
+        <div class = "departure-date">
+            <input type ="date" name="date">
+        </div>
+        <button type="submit">Search Schedules</button>   
+    </form>
+
+<style>
+table, th, td {
+  border:1px solid black;
+}
+</style>
+
+    <table style="width:100%">
+        <tr>
+            <th>Flight</th>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Duration</th>
+        </tr>
+        {% for flight in flights %}
+        <tr>
+            <td>{{flight.flightnumber}}</td>
+            <td>{{flight.routeid.origin.cityname}}</td>
+            <td>{{flight.routeid.destination.cityname}}</td>
+            <td>{{flight.departure}}</td>
+            <td>{{flight.arrival}}</td>
+            <td>{{flight.hours}} hrs {{flight.minutes}} min</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No flight schedules found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
+</body>
+</html>
